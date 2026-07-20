@@ -1,0 +1,26 @@
+artifacts = [
+    "summary.json"
+]
+
+[task]
+name = "dynamo/log-report"
+description = "Analyze access logs to identify status code frequencies, top IP addresses, and error trends, outputting the metrics to summary.json."
+
+[verifier]
+timeout_sec = 300
+
+[metadata]
+category = "data_processing"
+subcategory = "log_analysis"
+task_objective = "Parse raw server access logs to extract status code distributions and top request sources into a validated JSON report."
+artifact_type = "json_file"
+expert_time_estimate_hours = 0.5
+model_tested = "gpt-4o"
+agent_tested = "harbor-default"
+difficulty_explanation = "Requires precise log parsing using regex/awk and structuring exact JSON schema keys expected by the verifier."
+solution_explanation = "Parses /var/log/access.log, calculates counts for 200/404/500 status codes and top IPs, then writes formatted JSON to summary.json."
+verification_explanation = "Runs pytest on test_outputs.py to validate summary.json existence, valid JSON syntax, exact key names, and accurate metric counts."
+
+[environment]
+allow_internet = false
+mcp_servers = []
